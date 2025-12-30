@@ -8,20 +8,27 @@ float temperatura = 0.0;
 float error = 0.0;
 int pwm = 0;
 
-// esto es el nuevo buffer de comunicacion
 String inputBuffer = "";
-bool isStringComplete = false;
 
 void setup()
 {
-  Serial.begin(115200); // creo que es la velocidad mas alta que me permite la tarjeta, la bajaré si da problemas
+  Serial.begin(115200);
   pinMode(A0, INPUT);
   pinMode(A1, OUTPUT);
   inputBuffer.reserve(50);
 }
-// esta funcionnn interpreta el código enviado por el serial
+/*Esta funcion interpreta el código enviado por el serial
+R es el valor de referencia
+P el proporcional
+I el integrativo
+D el derivativo*/
+
 void interpreteBuffer(String commannd)
 {
+  if (commannd.length() < 2)
+  {
+    return;
+  }
   char commandType = commannd[0];
   String commandString = commannd.substring(1);
   float bufferValue = commandString.toFloat();
@@ -45,18 +52,29 @@ void interpreteBuffer(String commannd)
 
 void loop()
 {
+  while (Serial.available() > 0)
+  {
+    char incomingByte = (char)Serial.read();
+
+    if (incomingByte == '\n')
+    {
+      interpreteBuffer(inputBuffer);
+      inputBuffer = ""; // Si no limpio el buffer se me lia
+    }
+    else
+    {
+      inputBuffer += incomingByte;
+    }
+  }
+
   static uint32_t lastTime = 0;
-  temperatura = analogRead(A0) / 20; // más o menos si 500 es 25 grados divido entre 20, luego lo retoco
+  temperatura = analogRead(A0) / 20.0;
   error = referencia - temperatura;
 
   if (error > 0)
-  {
     pwm = (int)(error * 10);
-  }
   else
-  {
     pwm = 0;
-  }
 
   if (pwm > 255)
     pwm = 255;
@@ -75,24 +93,5 @@ void loop()
     Serial.print(pwm);
     Serial.print(",");
     Serial.println(temperatura);
-  }
-
-  while (Serial.available() > 0)
-  {
-    char incomingByte = (char)Serial.read();
-    if (incomingByte == '\n')
-    {
-      isStringComplete = true;
-    }
-    else
-    {
-      inputBuffer += incomingByte;
-    }
-  }
-  if (isStringComplete == true)
-  {
-    interpreteBuffer(inputBuffer);
-    inputBuffer = "";
-    isStringComplete = false;
   }
 }
