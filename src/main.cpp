@@ -7,9 +7,9 @@ const float BETA = 3380.0;
 const float ADC_MAX = 1023.0;
 
 float referencia = 0.0;
-float Kp = 0.0;
-float Ki = 0.0;
-float Kd = 0.0;
+float Kp = 35.0;
+float Ki = 1.5;
+float Kd = 25.0;
 float temperatura = 0.0;
 float error = 0.0;
 float errorAnterior = 0.0;
@@ -101,20 +101,36 @@ void loop()
     {
       float P = Kp * error;
 
-      if (pwm < 255 && pwm > 0)
-        integral += error * dt;
-      float I = Ki * integral;
-
       float derivative = (error - errorAnterior) / dt;
       float D = Kd * derivative;
 
-      pwm = (int)(P + I + D);
-    }
+      integral += error * dt;
+      float I = Ki * integral;
 
-    if (pwm > 255)
-      pwm = 255;
-    if (pwm < 0)
-      pwm = 0;
+      float output = P + I + D;
+
+      if (output > 255)
+      {
+        pwm = 255;
+        integral -= error * dt;
+      }
+      else if (output < 0)
+      {
+        pwm = 0;
+        integral -= error * dt;
+      }
+      else
+      {
+        pwm = (int)output;
+      }
+    }
+    else
+    {
+      if (pwm > 255)
+        pwm = 255;
+      if (pwm < 0)
+        pwm = 0;
+    }
 
     analogWrite(A1, pwm);
 
