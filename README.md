@@ -10,7 +10,7 @@ Si solo escribes el parámetro no se actualiza, hay que pulsar enter para actual
 ## Setup en windows
 1. Conectar la tarjeta al ordenador
 2. Buscar en el explorador de windows -> administrador de dispositivos -> puertos (COMx)  
-[![Screenshot-from-2026-01-08-00-03-04.png](https://i.postimg.cc/hjLpT9vR/Screenshot-from-2026-01-08-00-03-04.png)](https://postimg.cc/VrNqc0XK)
+![device_manager_ports.png](assets/img/device_manager_ports.png)
 3. Abrir vscode y poner los 2 repositorios en la misma carpeta para crear un workspace.
 4. Para inyectar el código al stm pulsar upload de platformio.
 5. Para ejecutar el desktop en windows pulsar ctrl+shift+B.
@@ -18,14 +18,14 @@ Si solo escribes el parámetro no se actualiza, hay que pulsar enter para actual
 ## Setup en linux
 1. Enchufar la tarjeta al ordenador
 2. Escribir en terminal “lsusb” y ver que detecta la tarjeta
-[![Screenshot-from-2026-01-07-21-54-07.png](https://i.postimg.cc/90Xt9Ksk/Screenshot-from-2026-01-07-21-54-07.png)](https://postimg.cc/JDgkV6r3)
+![lsusb.png](assets/img/lsusb.png)
 3. Escribir en terminal ls “/dev/tty” y autocompleta para ver el puerto ttyUSB o ttyACM
 4. Abrir vscode para inyectar el código al stm pulsar upload de platformio.
 5. Abrir una terminal en vscode donde está el desktop y escribir en bash:
 6. g++ src/main.cpp -o build/main $(fltk-config --ldflags) && ./build/main
    Introducir el puerto en el campo de puerto y pulsar “conectar”.
 ## Explicación de la interfaz gráfica
-[![Screenshot-from-2026-01-07-18-37-57.png](https://i.postimg.cc/VLRp3cYM/Screenshot-from-2026-01-07-18-37-57.png)](https://postimg.cc/qzN13S6M)
+![desktop_explained.png](assets/img/desktop_explained.png)
 1. **Selector de Puerto serie**  
    Por predeterminado está en COM3 o /dev/ttyACM0 en linux, cámbialo al que se haya conectado tu tarjeta.
 3. **Botón de conexión con la tarjeta**  
@@ -62,7 +62,7 @@ L = 7.2 s
 T = 70 s  
 
 ### Según Zieger-Nichols
-[![Screenshot-from-2026-01-03-19-07-08.png](https://i.postimg.cc/B6PtVgD7/Screenshot-from-2026-01-03-19-07-08.png)](https://postimg.cc/7GDxCSKS)  
+![PID_params.png](assets/img/PID_params.png)  
 $$K_i = \frac{Kp}{2 \cdot L}$$  
 $$Kd = 0,5 \cdot Kp \cdot L$$  
 ### PID muy rápido
@@ -84,5 +84,5 @@ $$K_d = 25$$
 - La terminal tiene que ser de Bash.  
   Si da algún error de permisos escribir en una terminal:  
   sudo chmod 777 /dev/bus/usb/003/004  
-[![Screenshot-from-2026-01-07-21-54-07.png](https://i.postimg.cc/90Xt9Ksk/Screenshot-from-2026-01-07-21-54-07.png)](https://postimg.cc/JDgkV6r3)  
+![lsusb.png](assets/img/lsusb.png)  
 en mi caso es bus 003 y device 004
