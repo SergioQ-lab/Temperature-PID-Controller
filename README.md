@@ -63,6 +63,7 @@ T = 70 s
 
 ### Según Zieger-Nichols
 ![PID_params.png](assets/img/PID_params.png)  
+
 $$K_i = \frac{Kp}{2 \cdot L}$$  
 $$Kd = 0,5 \cdot Kp \cdot L$$  
 ### PID muy rápido
