@@ -1,11 +1,12 @@
 #include <Arduino.h>
-
+// parámetros de la NTC
 const float R_SERIE = 10000.0;
 const float R_NOMINAL = 10000.0;
 const float TEMP_NOMINAL = 25.0;
 const float BETA = 3380.0;
 const float ADC_MAX = 1023.0;
 
+// parámetros del PID y de la comunicación
 float referencia = 0.0;
 float Kp = 35.0;
 float Ki = 1.5;
@@ -15,9 +16,7 @@ float error = 0.0;
 float errorAnterior = 0.0;
 float integral = 0.0;
 int pwm = 0;
-
 bool modoManual = false;
-
 String inputBuffer = "";
 
 float leerNTC()
@@ -41,7 +40,9 @@ void setup()
 void interpreteBuffer(String commannd)
 {
   if (commannd.length() < 2)
+  {
     return;
+  }
 
   char commandType = commannd[0];
   float bufferValue = commannd.substring(1).toFloat();
@@ -127,13 +128,16 @@ void loop()
     else
     {
       if (pwm > 255)
+      {
         pwm = 255;
+      }
       if (pwm < 0)
+      {
         pwm = 0;
+      }
     }
 
     analogWrite(A1, pwm);
-
     Serial.print(referencia);
     Serial.print(",");
     Serial.print(error);
