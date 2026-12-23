@@ -89,9 +89,9 @@ $$K_i = \frac{Kp}{2 \cdot L}$$
 $$Kd = 0,5 \cdot Kp \cdot L$$  
 ### PID muy rápido
 He calculado que para un controlador PID muy rápido  
-$$K_p = \frac{1.2 \cdot 70}{8 \cdot 0.188} = 62.05$$  
-$$K_i = \frac{55}{2L} = 3.87$$   
-$$K_d = 0.5 \cdot L \cdot 55 = 198$$  
+$$K_p = \frac{1.2 \cdot 70}{7.2 \cdot 0.188} = 62.1$$  
+$$K_i = \frac{62.1}{2 \cdot 7.2} = 4.3$$   
+$$K_d = 0.5 \cdot 62.1 \cdot 7.2 = 223$$  
 ### PID más estable
 Ziegler-Nichols es muy rápido, el sistema tiene inercia térmica y produce muchas sobreoscilaciones, he suavizado los parámetros para que la respuesta sea todo lo rápido que se pueda pero que no se pase de la referencia.
 también son los parámetros que dejaré por predeterminado:  
